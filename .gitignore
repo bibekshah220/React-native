@@ -34,6 +34,10 @@ yarn-error.*
 .env
 .env*.local
 
+# local agent files
+.claude/
+AGENTS.md
+
 # typescript
 *.tsbuildinfo
 
