@@ -1,22 +1,7 @@
-import { Text, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Redirect } from "expo-router";
+import { useApp } from "@/src/store";
 
 export default function Index() {
-  return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Bibek App</Text>
-    </SafeAreaView>
-  );
+  const { state } = useApp();
+  return <Redirect href={state.session === "ready" ? "/home" : "/welcome"} />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-  },
-});
